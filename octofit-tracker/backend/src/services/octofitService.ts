@@ -29,7 +29,9 @@ export async function createActivity(input: unknown) {
 
   const [user, team] = await Promise.all([User.findById(userId), Team.findById(teamId)]);
   if (!user || !team) throw serviceError('The requested user or team was not found', 404);
+  
 
+  
   return Activity.create({
     user: user._id,
     team: team._id,
