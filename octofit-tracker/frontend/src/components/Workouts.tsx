@@ -1,14 +1,17 @@
 import { CapabilityCard } from './CapabilityCard.js';
 import { useState } from 'react';
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../hooks/useApiResource.js';
 
 type Workout = { title: string; focus?: string; minutes?: number; difficulty?: string; reason?: string };
+const loadSuggestions = (path: string) => getJson<{ suggestions: Workout[] }>(path);
 
 export default function Workouts() {
   const [email, setEmail] = useState('mona@example.com');
   const [requestedEmail, setRequestedEmail] = useState('mona@example.com');
-  const { data, loading, error } = useApiResource<{ suggestions: Workout[] }>(
+  const { data, loading, error } = useApiResource(
     `/api/workouts/suggestions/${encodeURIComponent(requestedEmail)}`,
+    loadSuggestions,
   );
 
   return (
